@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2e4f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="5 KM">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>5 KM — Моё утро</title>
+<style>
+:root{--navy:#0b2e4f;--navy2:#123d5e;--teal:#00a9a5;--blue:#4cc9f0;--snow:#f4f7fa;--ink:#1b2735;--muted:#718096;--line:#e2eaf0;--white:#fff;--red:#d85b62;--gold:#e5a84b}
+*{box-sizing:border-box}body{margin:0;background:var(--snow);color:var(--ink);font:15px/1.45 Inter,Segoe UI,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:22px max(18px,calc((100% - 1080px)/2)) 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:20px;font-weight:800;letter-spacing:.5px}.brand span{color:var(--blue)}.sub{color:#b9d1df;font-size:12px;margin-top:3px}
+main{max-width:1080px;margin:22px auto;padding:0 18px 40px}.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:24px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;box-shadow:0 10px 28px #0b2e4f18}
+.eyebrow{font-size:11px;letter-spacing:1.4px;color:#b9d1df;text-transform:uppercase}.distance{font-size:clamp(48px,8vw,72px);font-weight:800;line-height:1.05;margin:8px 0}.distance small{font-size:23px;color:var(--blue)}.hero p{margin:6px 0;color:#d4e4ed}.hero-side{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}.metric{background:#ffffff12;border:1px solid #ffffff1a;border-radius:14px;padding:14px}.metric b{display:block;font-size:23px;margin-top:4px}.metric span{font-size:12px;color:#b9d1df}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--teal);color:white}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#e8f4f5;color:#087c79}.btn.ghost{background:#ffffff18;color:#fff;border:1px solid #ffffff30}.btn.light{background:#edf3f7;color:var(--navy)}.btn.danger{background:#fff0f0;color:#a33f46}.btn:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:16px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 4px 14px #18344b08}.card h2{font-size:17px;margin:0 0 14px;color:var(--navy)}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;min-height:84px;background:#fff}.day .name{font-size:11px;color:var(--muted)}.day .date{font-size:17px;font-weight:750;margin:5px 0}.dot{font-size:11px;font-weight:700}.planned{background:#e9f8f7;border-color:#bde8e5}.done{background:#e1f5ee;border-color:#a9dfca}.missed{background:#fff0f0;border-color:#f2c4c6}.moved{background:#fff7e8;border-color:#f1d8a9}.rest{background:#f8fafc}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;color:var(--muted);font-size:11px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f5f9fb;border-radius:12px;padding:13px}.stat strong{font-size:22px;color:var(--navy);display:block}.stat span{font-size:11px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:12px}.list{display:grid;gap:8px}.run{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px}.run strong{display:block;color:var(--navy)}.run small{color:var(--muted)}.tag{font-size:10px;border-radius:20px;padding:4px 8px;background:#e8f4f5;color:#087c79;white-space:nowrap}.tag.red{background:#fff0f0;color:#a33f46}.tag.gold{background:#fff7e8;color:#96651a}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.toolbar h2{margin:0}.month{font-weight:750;color:var(--navy)}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calhead{text-align:center;font-size:10px;color:var(--muted);padding:4px}.calday{min-height:66px;background:#fbfdfe;border:1px solid var(--line);border-radius:9px;padding:6px;font-size:12px}.calday.empty{background:transparent;border-color:transparent}.calday.today{outline:2px solid var(--teal)}.calday .mark{display:block;font-size:10px;margin-top:4px;font-weight:700}.calday.done{background:#e1f5ee}.calday.missed{background:#fff0f0}.calday.moved{background:#fff7e8}.calday.planned{background:#e9f8f7}
+footer{text-align:center;color:#8a98a6;font-size:11px;margin:20px}
+dialog{border:0;border-radius:18px;padding:0;width:min(460px,calc(100% - 28px));box-shadow:0 20px 70px #061b2b55}dialog::backdrop{background:#071d2e99}.modal{padding:22px}.modal h2{margin:0 0 15px;color:var(--navy)}label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}input,select,textarea{width:100%;border:1px solid #d6e1e8;border-radius:10px;padding:11px;font:inherit;background:white;color:var(--ink)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero-side{grid-template-columns:1fr 1fr}.week{gap:4px}.day{min-height:76px}.day .name{font-size:10px}.stats{grid-template-columns:repeat(3,1fr)}main{margin-top:14px}.card{padding:15px}}
+@media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.week .day{padding:8px 1px}.week .dot{font-size:9px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">5 KM <span>— МОЁ УТРО</span></div><div class="sub">Маленькая привычка. Большая регулярность.</div></div><button class="btn ghost" id="notifyBtn">Напоминания</button></div></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">Моя цель на тренировку</div><div class="distance">5.00 <small>км</small></div><p id="nextText">Плановая пробежка · 06:00</p><p class="muted" style="color:#b9d1df">ПН · СР · ПТ · ВС &nbsp; / &nbsp; 4 раза в неделю</p>
+  <div class="actions"><button class="btn" id="logBtn">Записать пробежку</button><button class="btn ghost" id="moveBtn">Перенести</button></div>
+ </div>
+ <div class="hero-side"><div class="metric"><span>Старт</span><b>06:00</b></div><div class="metric"><span>Напоминание</span><b>05:45</b></div><div class="metric"><span>Недельная цель</span><b>20 км</b></div><div class="metric"><span>Пробежек в неделю</span><b>4</b></div></div>
+</section>
+<div class="grid">
+ <section class="card"><div class="row"><h2>Эта неделя</h2><span class="muted" id="weekRange"></span></div><div class="week" id="week"></div><div class="legend"><span><i style="background:#00a9a5"></i>План</span><span><i style="background:#37a879"></i>Выполнено</span><span><i style="background:#d85b62"></i>Пропущено</span><span><i style="background:#e5a84b"></i>Перенесено</span></div></section>
+ <section class="card"><h2>Моя статистика</h2><div class="stats"><div class="stat"><strong id="weekKm">0</strong><span>км за неделю</span></div><div class="stat"><strong id="monthKm">0</strong><span>км за месяц</span></div><div class="stat"><strong id="weekRuns">0/4</strong><span>пробежек за неделю</span></div></div><p class="muted" style="margin:14px 0 0">Средний темп: <b id="avgPace">—</b></p></section>
+</div>
+<div class="grid">
+ <section class="card"><div class="toolbar"><h2>Календарь</h2><div><button class="btn light" id="prevMonth">‹</button> <button class="btn light" id="nextMonth">›</button></div></div><div class="month" id="monthLabel"></div><div class="calendar" id="calendar" style="margin-top:10px"></div></section>
+ <section class="card"><div class="row"><h2>Последние пробежки</h2><span class="muted">История</span></div><div class="list" id="history"></div></section>
+</div>
+<footer>Данные сохраняются в этом браузере на этом устройстве.</footer>
+</main>
+<dialog id="logDialog"><form class="modal" id="logForm"><h2>Записать пробежку</h2><label>Дата пробежки</label><input type="date" id="runDate" required><div class="formgrid"><div><label>Дистанция, км</label><input id="distanceInput" type="number" min=".1" step=".01" value="5" required></div><div><label>Продолжительность (мин)</label><input id="durationInput" type="number" min="1" step="1" placeholder="Например, 32" required></div></div><label>Заметка (необязательно)</label><input id="noteInput" maxlength="120" placeholder="Как прошла пробежка?"><p class="muted">Средний темп будет рассчитан автоматически.</p><div class="modal-actions"><button type="button" class="btn light" data-close>Отмена</button><button class="btn" type="submit">Сохранить</button></div></form></dialog>
+<dialog id="moveDialog"><form class="modal" id="moveForm"><h2>Перенести пробежку</h2><label>Исходная дата</label><input type="date" id="fromDate" required><label>Новая дата</label><input type="date" id="toDate" required><p class="muted">Исходный день останется в плане, а новая дата будет отмечена как перенос.</p><div class="modal-actions"><button type="button" class="btn light" data-close>Отмена</button><button class="btn" type="submit">Перенести</button></div></form></dialog>
+<script>
+const KEY='morning5k.v1', planDays=[1,3,5,0], names=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'], longNames=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+let state=load(), shown=new Date(); shown.setDate(1);
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{runs:[],moves:[]}}catch(e){return {runs:[],moves:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function parse(s){let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function startWeek(d){let x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function addDays(d,n){let x=new Date(d);x.setDate(x.getDate()+n);return x}
+function runsOn(s){return state.runs.find(r=>r.date===s)}
+function movedFrom(s){return state.moves.find(m=>m.from===s)}
+function movedTo(s){return state.moves.find(m=>m.to===s)}
+function status(s){if(runsOn(s))return 'done';if(movedFrom(s))return 'moved';let d=parse(s),today=parse(iso(new Date()));if(planDays.includes(d.getDay())&&d<today)return 'missed';if(planDays.includes(d.getDay())||movedTo(s))return 'planned';return 'rest'}
+function pace(r){let mins=Number(r.minutes),km=Number(r.km);if(!km||!mins)return '—';let total=Math.round(mins/km*60);return `${Math.floor(total/60)}:${String(total%60).padStart(2,'0')} мин/км`}
+function fmt(n){return Number(n.toFixed(1)).toString()}
+function render(){
+ let today=new Date(), monday=startWeek(today), sunday=addDays(monday,6);
+ document.getElementById('weekRange').textContent=`${monday.getDate()}–${sunday.getDate()}.${String(sunday.getMonth()+1).padStart(2,'0')}`;
+ let w=document.getElementById('week');w.innerHTML='';
+ for(let i=0;i<7;i++){let d=addDays(monday,i),s=iso(d),st=status(s),r=runsOn(s);let label=st==='done'?'✓ Выполнено':st==='missed'?'Пропущено':st==='moved'?'Перенесено':st==='planned'?'План':'Отдых';w.insertAdjacentHTML('beforeend',`<div class="day ${st}"><div class="name">${names[d.getDay()]}</div><div class="date">${d.getDate()}</div><div class="dot">${r?fmt(r.km)+' км':label}</div></div>`)}
+ let wr=state.runs.filter(r=>parse(r.date)>=monday&&parse(r.date)<=sunday),mr=state.runs.filter(r=>parse(r.date).getMonth()===today.getMonth()&&parse(r.date).getFullYear()===today.getFullYear());
+ document.getElementById('weekKm').textContent=fmt(wr.reduce((a,r)=>a+Number(r.km),0));document.getElementById('monthKm').textContent=fmt(mr.reduce((a,r)=>a+Number(r.km),0));document.getElementById('weekRuns').textContent=`${wr.length}/4`;
+ let avg=wr.length?wr.reduce((a,r)=>a+Number(r.minutes),0)/wr.reduce((a,r)=>a+Number(r.km),0):0;document.getElementById('avgPace').textContent=avg?`${Math.floor(avg)}:${String(Math.round((avg%1)*60)).padStart(2,'0')} мин/км`:'—';
+ document.getElementById('monthLabel').textContent=shown.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+ let cal=document.getElementById('calendar');cal.innerHTML='';['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(x=>cal.insertAdjacentHTML('beforeend',`<div class="calhead">${x}</div>`));
+ let first=new Date(shown.getFullYear(),shown.getMonth(),1),offset=(first.getDay()+6)%7,days=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();
+ for(let i=0;i<offset;i++)cal.insertAdjacentHTML('beforeend','<div class="calday empty"></div>');
+ for(let n=1;n<=days;n++){let d=new Date(shown.getFullYear(),shown.getMonth(),n),s=iso(d),st=status(s),r=runsOn(s),mark=r?`${fmt(r.km)} км`:st==='missed'?'Пропуск':st==='moved'?'Перенос':st==='planned'?'План':'';cal.insertAdjacentHTML('beforeend',`<div class="calday ${st} ${s===iso(new Date())?'today':''}"><b>${n}</b><span class="mark">${mark}</span></div>`)}
+ let hist=document.getElementById('history');hist.innerHTML='';let sorted=[...state.runs].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+ if(!sorted.length)hist.innerHTML='<p class="muted">Пока нет записей. Первая пробежка появится здесь.</p>';
+ sorted.forEach(r=>hist.insertAdjacentHTML('beforeend',`<div class="run"><div><strong>${parse(r.date).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})} · ${fmt(r.km)} км</strong><small>${r.minutes} мин · темп ${pace(r)}${r.note?' · '+escapeHtml(r.note):''}</small></div><span class="tag">Выполнено</span></div>`));
+ let next=nextPlanned();document.getElementById('nextText').textContent=next?`${longNames[parse(next).getDay()]} · ${parse(next).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})} · старт 06:00`:'Плановая пробежка · 06:00';
+}
+function nextPlanned(){let d=new Date();d.setHours(0,0,0,0);for(let i=0;i<8;i++){let x=addDays(d,i),s=iso(x);if((planDays.includes(x.getDay())||movedTo(s))&&!runsOn(s)&&!movedFrom(s))return s}return null}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const logDialog=document.getElementById('logDialog'),moveDialog=document.getElementById('moveDialog');
+document.getElementById('logBtn').onclick=()=>{document.getElementById('runDate').value=iso(new Date());logDialog.showModal()};
+document.getElementById('moveBtn').onclick=()=>{let n=nextPlanned()||iso(new Date());document.getElementById('fromDate').value=n;document.getElementById('toDate').value=iso(addDays(parse(n),1));moveDialog.showModal()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.getElementById('logForm').onsubmit=e=>{e.preventDefault();let date=document.getElementById('runDate').value,km=Number(document.getElementById('distanceInput').value),minutes=Number(document.getElementById('durationInput').value),note=document.getElementById('noteInput').value.trim();if(!date||km<=0||minutes<=0)return;state.runs=state.runs.filter(r=>r.date!==date);state.runs.push({date,km,minutes,note});save();logDialog.close();e.target.reset();document.getElementById('distanceInput').value=5};
+document.getElementById('moveForm').onsubmit=e=>{e.preventDefault();let from=document.getElementById('fromDate').value,to=document.getElementById('toDate').value;if(!from||!to||from===to||parse(to)<parse(from)){alert('Выберите другую дату не раньше исходной.');return}state.moves=state.moves.filter(m=>m.from!==from&&m.to!==to);state.moves.push({from,to});save();moveDialog.close()};
+document.getElementById('prevMonth').onclick=()=>{shown.setMonth(shown.getMonth()-1);render()};document.getElementById('nextMonth').onclick=()=>{shown.setMonth(shown.getMonth()+1);render()};
+document.getElementById('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('Этот браузер не поддерживает уведомления.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Уведомления разрешены. Напоминание 05:45 сработает, пока приложение открыто.':'Разрешение на уведомления не получено.')};
+function checkReminder(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date(),s=iso(now),key='reminded-'+s;if(now.getHours()===5&&now.getMinutes()===45&&!sessionStorage.getItem(key)&&(planDays.includes(now.getDay())||movedTo(s))&&!runsOn(s)){new Notification('5 KM — Моё утро',{body:'Сегодня запланирована пробежка. Старт в 06:00.'});sessionStorage.setItem(key,'1')}}
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {})); }
+render();setInterval(checkReminder,30000);
+</script>
+</body></html>
